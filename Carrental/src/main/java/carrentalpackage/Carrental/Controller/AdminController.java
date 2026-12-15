@@ -43,4 +43,9 @@ public class AdminController {
     public  List<AdminDto> Displayparticular(@PathVariable(name = "id")int id){
         return adminservice.Displayparticularlogic(id);
     }
+    @GetMapping("/Display_adminid/{adminid}")
+    public  List<AdminDto> Displayadminid(@PathVariable(name = "adminid") String adminid){
+
+        return  adminservice.Displayparticularadminidlogic(adminid);
+    }
 }

@@ -35,14 +35,32 @@ public class Adminservice {
    }
 
 
-    public List<AdminDto> Displayparticularlogic(int id){
-        Optional<AdminEntity> getdataall= adminRepository.findById(id);//1
+    public List<AdminDto> Displayparticularadminidlogic(String adminid){
+        Optional<AdminEntity> getdataall= adminRepository.findByAdminid(adminid);//1
         List<AdminDto> transfer= new ArrayList<>();
         System.out.println("result:"+getdataall.isPresent());
         if(getdataall.isPresent()){
            AdminEntity adminEntity= getdataall.get();// get
             AdminDto data= new AdminDto(adminEntity.getSerialno(),adminEntity.getAdminid(), adminEntity.getRole(), "not provide");
              transfer.add(data);
+        }
+        else {
+            AdminDto data= new AdminDto(0,"not get data", "not get data", "not get data");
+            transfer.add(data);
+        }
+        return  transfer;
+
+    }
+
+
+    public List<AdminDto> Displayparticularlogic(int id){
+        Optional<AdminEntity> getdataall= adminRepository.findById(id);//1
+        List<AdminDto> transfer= new ArrayList<>();
+        System.out.println("result:"+getdataall.isPresent());
+        if(getdataall.isPresent()){
+            AdminEntity adminEntity= getdataall.get();// get
+            AdminDto data= new AdminDto(adminEntity.getSerialno(),adminEntity.getAdminid(), adminEntity.getRole(), "not provide");
+            transfer.add(data);
         }
         else {
             AdminDto data= new AdminDto(0,"not get data", "not get data", "not get data");
