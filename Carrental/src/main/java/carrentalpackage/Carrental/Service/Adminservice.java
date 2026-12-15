@@ -43,7 +43,8 @@ public class Adminservice {
            AdminEntity adminEntity= getdataall.get();// get
             AdminDto data= new AdminDto(adminEntity.getSerialno(),adminEntity.getAdminid(), adminEntity.getRole(), "not provide");
              transfer.add(data);
-        }else {
+        }
+        else {
             AdminDto data= new AdminDto(0,"not get data", "not get data", "not get data");
             transfer.add(data);
         }

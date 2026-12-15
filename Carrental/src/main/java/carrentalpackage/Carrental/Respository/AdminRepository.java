@@ -4,7 +4,12 @@ import carrentalpackage.Carrental.Entity.AdminEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 // query method
 public interface AdminRepository extends JpaRepository<AdminEntity,Integer> {
+
+    Optional<AdminEntity> findByAdminid(String adminid);
+    //select * from admin where adminid=?;
 }
