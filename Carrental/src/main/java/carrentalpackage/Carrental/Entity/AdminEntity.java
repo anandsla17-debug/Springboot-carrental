@@ -1,7 +1,7 @@
 package carrentalpackage.Carrental.Entity;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.ColumnDefault;
+
 
 @Entity // table created
 @Table(name = "Admin table")
