@@ -48,4 +48,17 @@ public class AdminController {
 
         return  adminservice.Displayparticularadminidlogic(adminid);
     }
+
+
+    @PostMapping("/login")
+    public String LoginApi(@RequestBody AdminDto adminDto){
+      boolean result  =adminservice.Loginlogic(adminDto);
+
+      if(result){
+          return  "login successfully";
+      }else{
+          return  "login failed";
+      }
+
+    }
 }

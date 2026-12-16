@@ -14,4 +14,6 @@ public interface AdminRepository extends JpaRepository<AdminEntity,Integer> {
     Optional<AdminEntity> findByAdminid(String adminid);
     //select * from admin where adminid=?;
 
+Optional<AdminEntity> findByAdminidAndPassword(String adminid,String password);
+    //Select * from admin where adminid=? and password=?
 }

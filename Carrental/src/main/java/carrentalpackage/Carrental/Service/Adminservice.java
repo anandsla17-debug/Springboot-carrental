@@ -70,4 +70,11 @@ public class Adminservice {
 
     }
 
+
+    public boolean Loginlogic(AdminDto adminDto){
+        Optional<AdminEntity> check= adminRepository.findByAdminidAndPassword(adminDto.getAdminid(), adminDto.getPassword());
+
+      return   check.isPresent();
+    }
+
 }
