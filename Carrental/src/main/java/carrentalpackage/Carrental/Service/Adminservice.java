@@ -21,7 +21,7 @@ public class Adminservice {
         return "admin data stored successfull";
     }
    public List<AdminDto> Displayalllogic(){
-        List<AdminEntity> getdataall= adminRepository.findAll();
+        List<AdminEntity> getdataall= adminRepository.findAll();// select *from admin;
         List<AdminDto> transfer= new ArrayList<>();
         for(AdminEntity getdata:getdataall){
             AdminDto adminDto= new AdminDto();
