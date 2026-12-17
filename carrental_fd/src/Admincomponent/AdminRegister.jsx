@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function AdminRegister(){
 
@@ -53,7 +54,7 @@ try {
             <input className="form-control mt-2" type="text" placeholder="Enter your role" onChange={(e)=>setrole(e.target.value)} required></input>
             <input className="form-control mt-2" type="text" placeholder="Enter your password" onChange={(e)=>setpassword(e.target.value)} required></input>
             <button className="btn btn-success mt-2 w-100" >Register</button>
-        
+        <p className="text-center mt-2 ">Do you have account?<Link to="/" className="btn btn-warning">Sign in</Link></p>
         </form>
     )
 }
