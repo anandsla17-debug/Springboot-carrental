@@ -15,8 +15,8 @@ public class CarrentalDto {
     public CarrentalDto() {
     }
 
-    public CarrentalDto(int carrentalid, String carname, double carrentalprime, String distance, String location, String seatsize, String consumername, long phoneno, String acornonac,String perssonalid) {
-        this.carrentalid = carrentalid;
+    public CarrentalDto( String carname, double carrentalprime, String distance, String location, String seatsize, String consumername, long phoneno, String acornonac,String perssonalid) {
+
         this.carname = carname;
         this.carrentalprime = carrentalprime;
         this.distance = distance;
