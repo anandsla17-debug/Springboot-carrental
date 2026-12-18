@@ -9,4 +9,5 @@ public interface CarrentalService {
     public CarrentalEntity AddDatalogic(CarrentalDto carrentalDto);
     public List<CarrentalDto> Displaylogic();
     public String Updatecarrental_n_p_cn_no(CarrentalDto carrentalDto);
+    public  String Deletelogic(int carrentalid);
 }

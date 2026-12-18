@@ -1,6 +1,7 @@
 package carrentalpackage.Carrental.Respository;
 
 import carrentalpackage.Carrental.Entity.CarrentalEntity;
+import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -11,4 +12,7 @@ public interface CarrentalRepository extends JpaRepository<CarrentalEntity,Integ
 
     Optional<CarrentalEntity> findByCarrentalid(int carrentalid);
     //select * from carrental where carrentalid=?;
+
+    @Transactional
+    void  deleteByCarrentalid(int carrentalid);
 }

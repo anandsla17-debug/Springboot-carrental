@@ -32,4 +32,9 @@ public class CarrentalController {
         return carrentalService.Updatecarrental_n_p_cn_no(carrentalDto);
 
     }
+
+    @DeleteMapping("/delete/{id}")
+    public String Deletecar(@PathVariable(name = "id") int carrentalid){
+        return carrentalService.Deletelogic(carrentalid);
+    }
 }

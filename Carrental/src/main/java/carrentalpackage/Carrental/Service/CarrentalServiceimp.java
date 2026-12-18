@@ -84,4 +84,18 @@ public class CarrentalServiceimp implements  CarrentalService{
         }
     }
     // =>acornonac,location,perssonalid => update
+
+    @Override
+    public  String Deletelogic(int carrentalid){
+        Optional<CarrentalEntity>  check= carrentalRepository.findByCarrentalid(carrentalid);
+
+        if(check.isPresent()){
+            carrentalRepository.deleteByCarrentalid(carrentalid);
+            return "this "+carrentalid +" id is deleted";
+        }
+        else {
+            return  "this "+carrentalid+" id is not present in the database";
+        }
+
+    }
 }
