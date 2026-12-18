@@ -6,6 +6,8 @@ import carrentalpackage.Carrental.Service.CarrentalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @CrossOrigin
 @RequestMapping("/Car")
@@ -16,6 +18,18 @@ public class CarrentalController {
     @PostMapping("/Add")
     public CarrentalEntity Adddata(@RequestBody CarrentalDto carrentalDto){
        return carrentalService.AddDatalogic(carrentalDto);
+
+    }
+
+    @GetMapping("/getcardata")
+    public List<CarrentalDto>  Displayallcar(){
+        return  carrentalService.Displaylogic();
+    }
+
+
+    @PutMapping("/Updatecardata")
+    public String Updatecar(@RequestBody CarrentalDto carrentalDto){
+        return carrentalService.Updatecarrental_n_p_cn_no(carrentalDto);
 
     }
 }
