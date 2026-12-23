@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import axios from 'axios';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 function Home(){
     const [displaydata,setdisplay]=useState([]);
+    const navigate=useNavigate();
     useEffect(()=>{
 async function Displaylogic(){
         try {
             const response=await axios.get("http://localhost:8080/Car/getcardata");
             const info=await response.data;
-  console.log(info);
+  console.log(info); // print
   setdisplay(info);
         } catch (error) {
             alert("backend is not connected")
@@ -17,6 +18,14 @@ async function Displaylogic(){
     Displaylogic();
     },[])
     // component did mount =>loading
+
+    function updatelogic(view){
+navigate("/update",
+    {
+    state:view}
+)
+
+    }
     return(
         <div className="p-5">
             <div  className="d-flex justify-content-between gap-5 ">
@@ -39,7 +48,7 @@ async function Displaylogic(){
                 <p>personal Id:<span className="text-primary">{view.perssonalid}</span></p>
                 <p>Phone no:<span className="text-primary">{view.phoneno}</span></p>
                 <p>seat size:<span className="text-primary">{view.seatsize}</span></p>
-                <p><Link className="btn btn-warning" to ="/update">Update</Link></p>
+                <p><button onClick={()=>updatelogic(view)} className="btn btn-warning" to ="/update">Update</button></p>
                 <p><Link to="" className="btn btn-danger">Delete</Link></p>
             
         </div>
