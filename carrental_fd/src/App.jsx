@@ -6,6 +6,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import {BrowserRouter,Routes,Route} from 'react-router-dom';
 import Home from './Home/Home';
 import Update from './Home/Update';
+import Useffects from './Useeffcts';
 function App() {
 
 
@@ -16,6 +17,7 @@ function App() {
 <Route path='/' element={<AdminLogin></AdminLogin>}></Route>
 <Route path='/home' element={<Home></Home>}></Route>
 <Route path='/update' element={<Update></Update>}></Route>
+<Route path='/useffect' element={<Useffects></Useffects>}></Route>
     </Routes>
      
     </BrowserRouter>
