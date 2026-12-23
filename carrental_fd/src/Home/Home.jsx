@@ -16,7 +16,7 @@ async function Displaylogic(){
     }
     Displaylogic();
     },[])
-    
+    // component did mount =>loading
     return(
         <div className="p-5">
             <div  className="d-flex justify-content-between gap-5 ">
@@ -25,6 +25,7 @@ async function Displaylogic(){
             </div>
           
             <div className="d-flex gap-2 flex-wrap justify-content-center">
+                {/* .filter(data=>data.carname=="abc car") */}
             {displaydata.map((view,index)=>(
 <div key={index} className="card  border border-success p-2 text-black ps-5" style={{width:"300px"}}>
             
@@ -38,7 +39,8 @@ async function Displaylogic(){
                 <p>personal Id:<span className="text-primary">{view.perssonalid}</span></p>
                 <p>Phone no:<span className="text-primary">{view.phoneno}</span></p>
                 <p>seat size:<span className="text-primary">{view.seatsize}</span></p>
-          
+                <p><Link className="btn btn-warning" to ="/update">Update</Link></p>
+                <p><Link to="" className="btn btn-danger">Delete</Link></p>
             
         </div>
             ))
