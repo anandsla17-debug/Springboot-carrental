@@ -42,12 +42,12 @@ navigate("/update",
 
     }
     return(
-        <div className="p-5">
+        <div className="p-2">
             <div  className="d-flex justify-content-between gap-5 ">
                   <h1 className=" text-success">Car Rental Detials</h1>
             <Link to="/" className=" btn btn-danger " style={{height:"40px"}}>Logout</Link>
             </div>
-          
+          <Link to="/add" className="btn btn-success my-1">Add Carrental details</Link>
             <div className="d-flex gap-2 flex-wrap justify-content-center">
                 {/* .filter(data=>data.carname=="abc car") */}
             {displaydata.map((view,index)=>(
